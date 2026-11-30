@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>일본사 선택형 퀴즈</title>
+<style>
+:root{--bg:#f7f5f0;--card:#fff;--tx:#222;--sub:#777;--bd:#ddd;--ac:#b3263e;--ok:#1f8a4c;--okb:#e3f5ea;--ng:#c0392b;--ngb:#fbe7e4;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17171a;--card:#222227;--tx:#eee;--sub:#999;--bd:#3a3a42;--ac:#e0566d;--ok:#4cc27f;--okb:#17301f;--ng:#ef7b6e;--ngb:#3a1d1a;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans KR",system-ui,sans-serif;line-height:1.6;font-size:20px}
+main{max-width:640px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:32px;margin:8px 0 6px}p.s{color:var(--sub);margin:0 0 16px;font-size:18px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;margin-bottom:14px}
+button{font:inherit;color:inherit;cursor:pointer}
+.chip{display:block;width:100%;text-align:left;font-size:20px;padding:14px 14px;margin:6px 0;border:1px solid var(--bd);border-radius:10px;background:transparent}
+.chip.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,transparent)}
+.pri{width:100%;font-size:24px;padding:18px;border:0;border-radius:10px;background:var(--ac);color:#fff;font-weight:700;margin-top:8px}
+.opt{display:block;width:100%;text-align:left;font-size:24px;font-weight:600;padding:18px 16px;margin:8px 0;border:1px solid var(--bd);border-radius:10px;background:transparent}
+.opt:hover:not(:disabled){border-color:var(--ac)}
+.opt.ok{background:var(--okb);border:4px solid var(--ok);color:var(--ok);font-weight:800}.opt.ng{background:var(--ngb);border:3px solid var(--ng);color:var(--ng);text-decoration:line-through}
+.bar{height:6px;background:var(--bd);border-radius:3px;overflow:hidden;margin-bottom:12px}.bar i{display:block;height:100%;background:var(--ac)}
+.meta{display:flex;justify-content:space-between;color:var(--sub);font-size:18px;margin-bottom:6px}
+.q{font-size:28px;font-weight:700;line-height:1.5;margin:6px 0 14px}
+.big{font-size:72px;font-weight:800;text-align:center;color:var(--ac);margin:6px 0}
+li{margin:10px 0}.fb{border-radius:14px;padding:18px;margin:8px 0;text-align:center;border:4px solid}.fb.ok{background:var(--okb);border-color:var(--ok);color:var(--ok)}.fb.ng{background:var(--ngb);border-color:var(--ng);color:var(--ng)}.fb .t{font-size:30px;font-weight:800}.fb .a{font-size:38px;font-weight:900;margin-top:6px;line-height:1.4}.hide{display:none}
+</style></head><body><main>
+<div id="app"></div>
+</main>
+<script>
+const D=[
+["조몬·야요이·고분",`조몬인의 종교생활 대표 유물 2가지는?|토우, 석봉
+조몬인이 시신을 구부려 묻던 매장 방식은?|굴장
+조몬인의 성인식에 해당하는, 이를 뽑는 풍습은?|발치
+일본열도의 탄생·신도의 출발점이 된 시대는?|조몬시대
+최초의 토기 사용, 새끼줄문양의 시대는?|조몬시대
+토기 사용이 가져온 획기적 변화 2가지는?|저장, 요리
+벼농사·정착·금속기·국(國)의 탄생 시대는?|야요이시대
+여왕 히미코가 통치한 30여 국 연합의 중심국은?|야마타이국
+고분시대를 상징하는 고분은?|전방후원분
+고분 장식용으로 만든 다양한 토기 제품은?|하니와
+고분시대에 탄생한 일본 고대국가는?|야마토국가
+韓·漢에 대해 일본을 상징하는 한자는?|和(화)
+불교의 영향으로 신사(神社)가 출현한 시기는?|고분시대`],
+["아스카·나라",`관위12계·헌법17조·견수사 파견 시기는?|추고(스이코)조
+최초의 여성천황(여제)은?|추고(스이코)
+최초로 천황위에 두 번 오른(중조) 여제는?|제명(사이메이)
+645년 소가씨 본종가를 제거한 쿠데타는?|을사(잇시)의 변
+663년 백제를 구원한 일본 최대의 대외 전쟁은?|백촌강 전투
+672년 천지 측과 천무 측의 황위계승 내란은?|임신(진신)의 난
+호족(개인)이 세운 절은?|씨사(氏寺)
+국가(관)가 세운 절은?|관사(官寺)
+소가씨가 조영한 일본 최초의 절은?|아스카데라(비조사)
+쇼토쿠태자의 발원으로 조영된 절은?|호류지(법륭사)
+약사사·법륭사 금당벽화로 대표되는 문화는?|백봉(하쿠호)문화
+동대사 대불·쇼무천황·정창원으로 대표되는 문화는?|천평(덴표)문화
+701년 편찬되어 율령국가를 완성시킨 율령은?|대보(다이호)율령
+신기관과 태정관으로 구성된 중앙행정기구는?|2관 8성
+5개 수도권지역과 7개 지역의 지방행정기구는?|5기 7도
+나라시대의 초기장원 형태는?|간전(개간)지계 장원`],
+["헤이안",`헤이안 천도, 율령국가 재건·에미시 정토를 한 천황은?|환무(간무)천황
+섭정·관백이 주도한 헤이안 중기 정치형태는?|섭관(셋칸)정치
+상황이 주도한 헤이안 후기 정치형태는?|원정(인세이)
+섭정·관백을 독점한 섭관가는?|후지와라씨
+헤이안 중기의 후기장원 형태는?|기진지계 장원
+한문학·천태종·진언종·밀교가 융성한 전기 문화는?|고닌·조간문화
+가나·국문학·침전조·정토교의 중기 문화는?|국풍(후지와라)문화
+덴가쿠·사루가쿠 등 서민예능이 나타난 후기 문화는?|원정(인세이)기문화
+후지와라씨와 혈연이 없어 섭관정치를 끝낸 천황은?|고산조 천황
+최초로 원정을 실시한 사람은?|시라카와 상황
+자리에서 물러난 천황의 호칭은?|상황
+상황이 출가하여 승려가 되었을 때의 호칭은?|법황
+귀족을 경호하던 사람에서 유래한 말은?|사무라이
+939년 스스로 새 천황이라 칭하며 반란을 일으킨 사람은?|다이라노 마사카도
+남도·북령으로 불린 사원 세력은?|고후쿠지·엔랴쿠지`],
+["가마쿠라",`1180년 모치히토왕의 명령으로 시작된 5년의 내란은?|겐페이 갓센
+헤이시를 멸망시키고 가마쿠라 막부를 세운 사람은?|미나모토노 요리토모
+1192년 요리토모가 받은 관직은?|세이타이쇼군
+쇼군과 주종관계를 맺은 무사는?|고케닌
+소송·재판을 담당한 막부 기구는?|몬추조
+일반정무를 담당, 후에 만도코로가 된 기구는?|구몬조
+각국과 장원에 설치된 막부 지방지배의 두 직명은?|슈고, 지토
+국내 고케닌을 지휘해 교토 경비를 맡는 권한은?|슈고
+요리토모 사후 호조씨가 세습한 최고 실권 지위는?|싯켄
+1221년 고토바 상황이 일으킨 전란은?|조큐의 난
+요리토모의 처로 정치 중심 역할을 한 사람은?|호조 마사코
+조큐의 난 이후 교토에 설치한 감시기구는?|로쿠하라탄다이
+일족의 군사지휘·제사·토지를 통할한 존재는?|소료
+최초의 무가법전을 제정한 명싯켄은?|호조 야스토키
+1225년 설치된 유력 고케닌 10여 명의 정무 기구는?|호조슈
+일본 최초의 무가법은?|고세이바이 시키모쿠
+몽골·고려 연합군 일본원정 1차·2차는?|분에이노에키, 고안노에키
+1293년 하카타에 설치된 규슈 통치기관은?|진제이탄다이
+호조씨 가독을 지칭한 용어는?|도쿠소
+1297년 고케닌의 채무 파기를 골자로 한 정책은?|에이닌의 덕정령
+막부·장원영주에 공공연히 반항한 무리는?|아쿠토
+항만·하천에서 상품 중계·위탁·판매·운송을 한 업자는?|도이마루
+송·일 무역의 중심 항구는?|하카타, 명주
+정토진종 개창자, 악인정기설 주창자는?|신란
+송에서 선종을 배워 임제종을 연 사람은?|에이사이
+입정안국론을 주장한 사람과 종파는?|니치렌-일련종
+가마쿠라시대의 실용·소박한 주택양식은?|부케즈쿠리
+도다이지 남대문 금강역사상을 제작한 사람은?|운케이`],
+["무로마치·센고쿠",`겐무 신정을 편 천황은?|고다이고 천황
+슈고에게 연공 절반 징발을 허용해 장원제 쇠퇴를 부른 조치는?|반제령
+남북조 합체·일명무역을 시작한 3대 쇼군은?|아시카가 요시미쓰
+고려·중국 연안을 노략질한 일본 해적은?|왜구
+명이 준 증서를 지참하는 무역방식은?|감합무역
+1523년 영파에서 오우치씨와 호소카와씨가 충돌한 사건은?|영파의 난
+1419년 이종무의 쓰시마 정벌을 일본에서 부르는 이름은?|오에이의 외구
+조선이 개항한 삼포는?|부산포, 내이포, 염포
+농민들의 지역적 자치조직은?|소(소손)
+농민들의 무력봉기는?|쓰치잇키
+1467년 11년간 이어진 센고쿠시대의 계기가 된 전란은?|오닌의 난
+오닌의 난을 부른 무로마치 8대 쇼군은?|아시카가 요시마사
+오닌의 난 때 서군의 총수는?|야마나 소젠
+‘서쪽의 작은 교토’로 불린 오우치씨의 번영지는?|야마구치
+수묵화를 대성시킨 사람은?|셋슈
+8대 쇼군 때 나타난 선종 색채의 문화는?|히가시야마문화
+돌로 폭포의 자연풍경을 표현한 정원양식은?|가레산스이
+간아미·제아미 부자가 대성한 예능은?|사루가쿠노
+오늘날 주택의 원류가 된 건축양식은?|쇼인즈쿠리
+조용히 차를 마시며 선을 지향한 다도는?|와비차
+오닌의 난 후 약 100년간의 전란기는?|센고쿠시대
+슈고 다이묘를 대신해 부상한 새 지배자는?|센고쿠 다이묘
+하극상으로 간토 8개국을 지배한 인물은?|호조 소운
+아랫사람이 윗사람을 몰아내는 풍조는?|하극상
+마치슈·에고슈가 자치를 이끈 항구도시는?|사카이`]
+];
+const Q=[];D.forEach(([n,t],g)=>t.split("\n").forEach(l=>{const[q,a]=l.split("|");Q.push({g,q,a})}));
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const $=document.getElementById("app");let sel=new Set(D.map((_,i)=>i)),L=[],i=0,sc=0,wr=[],cnt=20;
+function home(){
+$.innerHTML=`<h1>일본사 선택형 퀴즈</h1><p class="s">범위를 고르면 객관식 4지선다로 출제됩니다. (총 ${Q.length}문항)</p>
+<div class="card"><b>범위</b>${D.map((d,k)=>`<button class="chip ${sel.has(k)?"on":""}" data-g="${k}">${d[0]} · ${Q.filter(x=>x.g==k).length}문항</button>`).join("")}
+<div style="margin-top:12px"><b>문항 수</b>${[10,20,50,0].map(n=>`<button class="chip ${cnt==n?"on":""}" data-n="${n}" style="display:inline-block;width:auto;margin-right:6px">${n||"전체"}</button>`).join("")}</div></div>
+<button class="pri" id="go">시작하기</button>`;
+$.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{const k=+b.dataset.g;sel.has(k)?sel.delete(k):sel.add(k);home()});
+$.querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>{cnt=+b.dataset.n;home()});
+$.querySelector("#go").onclick=()=>{const p=sh(Q.filter(x=>sel.has(x.g)));if(!p.length)return;start(cnt?p.slice(0,cnt):p)}}
+function start(l){L=l;i=0;sc=0;wr=[];show()}
+function show(){
+const c=L[i];const pool=sh([...new Set(Q.filter(x=>x.g==c.g&&x.a!=c.a).map(x=>x.a))]).slice(0,3);const o=sh([c.a,...pool]);
+$.innerHTML=`<div class="meta"><span>${D[c.g][0]}</span><span>${i+1} / ${L.length} · 점수 ${sc}</span></div><div class="bar"><i style="width:${i/L.length*100}%"></i></div>
+<div class="card"><div class="q">${c.q}</div>${o.map(x=>`<button class="opt">${x}</button>`).join("")}</div><div id="nx"></div>`;
+$.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+const r=b.textContent==c.a;if(r)sc++;else wr.push(c);
+$.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.textContent==c.a)x.classList.add("ok");else if(x==b)x.classList.add("ng")});
+const n=document.getElementById("nx");n.innerHTML=`<div class="fb ${r?"ok":"ng"}"><div class="t">${r?"⭕ 정답입니다!":"❌ 오답입니다"}</div><div class="a">정답: ${c.a}</div></div><button class="pri">${i+1<L.length?"다음 문제":"결과 보기"}</button>`;
+n.querySelector("button").onclick=()=>{i++;i<L.length?show():end()}})}
+function end(){
+$.innerHTML=`<h1>결과</h1><div class="card"><div class="big">${sc} / ${L.length}</div><p class="s" style="text-align:center">정답률 ${Math.round(sc/L.length*100)}%</p></div>
+${wr.length?`<div class="card"><b>틀린 문제</b><ol>${wr.map(w=>`<li>${w.q}<br><b style="color:var(--ok)">${w.a}</b></li>`).join("")}</ol></div><button class="pri" id="rw">틀린 문제만 다시 풀기</button>`:""}
+<button class="pri" id="hm" style="background:var(--sub)">처음으로</button>`;
+if(wr.length)$.querySelector("#rw").onclick=()=>start(sh(wr));
+$.querySelector("#hm").onclick=home}
+home();
+</script></body></html>
