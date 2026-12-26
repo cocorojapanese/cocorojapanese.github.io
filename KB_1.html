@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>독해와작문2 [1課 進路]</title>
+<meta name="claude:search" content="Japanese reading and writing textbook lesson 2 flashcards. Flip cards show a word, its reading and the Korean meaning, grouped into sections such as vocabulary, key expressions and words from sentences. Mark words you remember and track progress. Warm paper look with a vermilion accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4efe6;
+    --paper:#fbf8f2;
+    --ink:#1d2330;
+    --muted:#6c6f7a;
+    --line:#ddd3c1;
+    --accent:#c4442b;
+    --accent-ink:#ffffff;
+    --ok:#2f6b57;
+    --ok-bg:#e1eee8;
+    --back:#1f2b3d;
+    --back-ink:#f4efe6;
+    --back-sub:#f0b8a8;
+    --shadow:0 18px 40px -22px rgba(29,35,48,.45);
+    box-sizing:border-box;
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#14171d; --paper:#1d222b; --ink:#ece7dc; --muted:#9a9ca6; --line:#2d333f;
+      --accent:#e5694f; --accent-ink:#1a1a1a; --ok:#86cdb0; --ok-bg:#1f3029;
+      --back:#2a3447; --back-ink:#ece7dc; --back-sub:#f2b3a2;
+      --shadow:0 18px 40px -22px rgba(0,0,0,.8);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#14171d; --paper:#1d222b; --ink:#ece7dc; --muted:#9a9ca6; --line:#2d333f;
+    --accent:#e5694f; --accent-ink:#1a1a1a; --ok:#86cdb0; --ok-bg:#1f3029;
+    --back:#2a3447; --back-ink:#ece7dc; --back-sub:#f2b3a2;
+    --shadow:0 18px 40px -22px rgba(0,0,0,.8);
+  }
+  html{ scroll-padding-top:env(safe-area-inset-top,0px); }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  [hidden]{ display:none !important; }
+  body{
+    margin:0;
+    min-height:100vh;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    overflow-x:hidden;
+    position:relative;
+  }
+  body::before{
+    content:"進路";
+    position:absolute;
+    top:-28px; right:-18px;
+    font-family:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+    font-weight:700;
+    font-size:210px;
+    line-height:1;
+    color:var(--accent);
+    opacity:.07;
+    pointer-events:none;
+    user-select:none;
+  }
+  .wrap{
+    position:relative;
+    width:100%;
+    max-width:460px;
+    margin:0 auto;
+    padding:26px 18px 36px;
+  }
+  header{ margin-bottom:16px; }
+  .eyebrow{
+    display:inline-block;
+    font-size:12px;
+    letter-spacing:.14em;
+    color:var(--accent);
+    font-weight:700;
+    border-top:2px solid var(--accent);
+    padding-top:6px;
+  }
+  h1{
+    margin:8px 0 2px;
+    font-family:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+    font-weight:700;
+    font-size:30px;
+    line-height:1.2;
+    letter-spacing:.01em;
+  }
+  .sub{ margin:0; font-size:13px; color:var(--muted); }
+
+  .chips{
+    display:flex;
+    gap:8px;
+    overflow-x:auto;
+    padding:4px 0 10px;
+    margin:0 -18px;
+    padding-left:18px;
+    padding-right:18px;
+    scrollbar-width:none;
+  }
+  .chips::-webkit-scrollbar{ display:none; }
+  .chip{
+    flex:0 0 auto;
+    border:1px solid var(--line);
+    background:var(--paper);
+    color:var(--ink);
+    font:inherit;
+    font-size:13px;
+    padding:8px 13px;
+    border-radius:999px;
+    cursor:pointer;
+    white-space:nowrap;
+  }
+  .chip b{ font-weight:700; color:var(--muted); margin-left:4px; font-size:12px; }
+  .chip.on{ background:var(--ink); color:var(--bg); border-color:var(--ink); }
+  .chip.on b{ color:var(--bg); opacity:.75; }
+
+  .progress{ margin:6px 0 16px; }
+  .progress-row{ display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin-bottom:6px; }
+  .bar{ height:6px; border-radius:6px; background:var(--line); overflow:hidden; }
+  .bar i{ display:block; height:100%; width:0; background:var(--ok); border-radius:6px; transition:width .35s ease; }
+
+  .stage{ perspective:1300px; }
+  .card{
+    position:relative;
+    width:100%;
+    height:clamp(290px, 48vh, 380px);
+    cursor:pointer;
+    transform-style:preserve-3d;
+    transition:transform .5s cubic-bezier(.2,.8,.2,1);
+    outline:none;
+  }
+  .card.flipped{ transform:rotateY(180deg); }
+  .card:focus-visible .face.front{ box-shadow:0 0 0 3px var(--accent); }
+  .face{
+    position:absolute; inset:0;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:30px 22px;
+    border-radius:20px;
+    -webkit-backface-visibility:hidden;
+    backface-visibility:hidden;
+    box-shadow:var(--shadow);
+    text-align:center;
+  }
+  .front{
+    background:var(--paper);
+    border:1px solid var(--line);
+  }
+  .front::after{
+    content:"";
+    position:absolute; left:22px; right:22px; bottom:56px;
+    border-top:1px dashed var(--line);
+  }
+  .back{
+    background:var(--back);
+    color:var(--back-ink);
+    transform:rotateY(180deg);
+  }
+  .label{
+    position:absolute; top:16px; left:18px;
+    font-size:12px; color:var(--muted);
+    letter-spacing:.04em;
+  }
+  .back .label{ color:var(--back-sub); }
+  .done{
+    position:absolute; top:12px; right:14px;
+    font-size:12px; font-weight:700;
+    color:var(--ok); background:var(--ok-bg);
+    padding:4px 10px; border-radius:999px;
+  }
+  .hint{
+    position:absolute; bottom:20px; left:0; right:0;
+    font-size:12px; color:var(--muted);
+  }
+  .jp{
+    display:inline-block;
+    white-space:nowrap;
+    line-height:1.25;
+    font-family:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho","Noto Serif KR",serif;
+    font-weight:700;
+  }
+  #kFront{ font-size:80px; color:var(--ink); }
+  #kBack{ font-size:48px; margin-bottom:10px; }
+  #rBack{
+    display:inline-block; white-space:nowrap;
+    font-size:24px; color:var(--back-sub);
+    margin-bottom:14px; letter-spacing:.04em;
+  }
+  #mBack{
+    display:inline-block; white-space:nowrap;
+    font-size:34px; font-weight:700; line-height:1.25;
+  }
+
+  .nav{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin:18px 0 12px; }
+  .icon-btn{
+    width:48px; height:48px; flex:0 0 auto;
+    border-radius:14px;
+    border:1px solid var(--line);
+    background:var(--paper);
+    color:var(--ink);
+    font-size:20px;
+    cursor:pointer;
+  }
+  .pos{ font-size:14px; color:var(--muted); font-variant-numeric:tabular-nums; }
+
+  .judge{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .btn{
+    font:inherit; font-size:15px; font-weight:700;
+    padding:14px 10px;
+    border-radius:14px;
+    cursor:pointer;
+    border:1.5px solid var(--line);
+    background:var(--paper);
+    color:var(--ink);
+  }
+  .btn.again{ border-color:var(--accent); color:var(--accent); }
+  .btn.got{ background:var(--ok); border-color:var(--ok); color:#fff; }
+  :root[data-theme="dark"] .btn.got{ color:#10241c; }
+  @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .btn.got{ color:#10241c; } }
+
+  .tools{ display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+  .tool{
+    font:inherit; font-size:13px;
+    padding:9px 13px;
+    border-radius:10px;
+    border:1px solid var(--line);
+    background:transparent;
+    color:var(--ink);
+    cursor:pointer;
+  }
+  .tool.on{ background:var(--ink); color:var(--bg); border-color:var(--ink); }
+  .tool.warn{ border-color:var(--accent); color:var(--accent); }
+
+  .empty{
+    padding:48px 22px;
+    text-align:center;
+    border:1px dashed var(--line);
+    border-radius:20px;
+    background:var(--paper);
+    color:var(--muted);
+    font-size:14px;
+    line-height:1.7;
+  }
+  .empty strong{ display:block; font-size:18px; color:var(--ink); margin-bottom:6px; }
+
+  @media (prefers-reduced-motion: reduce){
+    .card, .bar i{ transition:none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="eyebrow">독해와 작문 2</span>
+    <h1>1課 進路</h1>
+    <p class="sub">카드를 탭하면 읽는 법과 뜻이 나와요 · 총 <span id="total">0</span>개</p>
+  </header>
+
+  <nav class="chips" id="chips" aria-label="섹션"></nav>
+
+  <div class="progress">
+    <div class="progress-row"><span id="knownTxt">외운 단어 0 / 0</span><span id="pct">0%</span></div>
+    <div class="bar"><i id="barFill"></i></div>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="card" id="card" role="button" tabindex="0" aria-label="카드 뒤집기">
+      <div class="face front">
+        <span class="label" id="labelF"></span>
+        <span class="done" id="doneF" hidden>외웠어요</span>
+        <span class="jp" id="kFront"></span>
+        <span class="hint">탭해서 뒤집기</span>
+      </div>
+      <div class="face back">
+        <span class="label" id="labelB"></span>
+        <span class="jp" id="kBack"></span>
+        <span id="rBack"></span>
+        <span id="mBack"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="empty" id="empty" hidden>
+    <strong id="emptyTitle"></strong>
+    <span id="emptyMsg"></span>
+  </div>
+
+  <div class="nav">
+    <button class="icon-btn" id="prev" aria-label="이전 카드">←</button>
+    <span class="pos" id="pos">0 / 0</span>
+    <button class="icon-btn" id="next" aria-label="다음 카드">→</button>
+  </div>
+
+  <div class="judge">
+    <button class="btn again" id="again">다시 볼래요</button>
+    <button class="btn got" id="got">외웠어요</button>
+  </div>
+
+  <div class="tools">
+    <button class="tool" id="shuffle">섞기</button>
+    <button class="tool" id="onlyUnknown">안 외운 것만</button>
+    <button class="tool warn" id="reset">진행 초기화</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var DATA = [{"k": "願い", "r": "ねがい", "m": "소원", "c": "시작 전에"}, {"k": "やる気", "r": "やるき", "m": "열정, 하고자 하는 마음", "c": "시작 전에"}, {"k": "夢", "r": "ゆめ", "m": "꿈", "c": "시작 전에"}, {"k": "叶える", "r": "かなえる", "m": "이루다", "c": "시작 전에"}, {"k": "諦める", "r": "あきらめる", "m": "포기하다, 체념하다", "c": "시작 전에"}, {"k": "努力", "r": "どりょく", "m": "노력", "c": "시작 전에"}, {"k": "練習", "r": "れんしゅう", "m": "연습", "c": "시작 전에"}, {"k": "励む", "r": "はげむ", "m": "열심히 하다", "c": "시작 전에"}, {"k": "絶対に", "r": "ぜったいに", "m": "절대로", "c": "본문 어휘"}, {"k": "実現", "r": "じつげん", "m": "실현", "c": "본문 어휘"}, {"k": "平凡", "r": "へいぼん", "m": "평범", "c": "본문 어휘"}, {"k": "日々", "r": "ひび", "m": "나날", "c": "본문 어휘"}, {"k": "…ばこそ", "r": "", "m": "(하)기에", "c": "본문 어휘"}, {"k": "代表", "r": "だいひょう", "m": "대표", "c": "본문 어휘"}, {"k": "卒業作文", "r": "そつぎょうさくぶん", "m": "졸업 작문", "c": "본문 어휘"}, {"k": "入団", "r": "にゅうだん", "m": "입단", "c": "본문 어휘"}, {"k": "活躍", "r": "かつやく", "m": "활약", "c": "본문 어휘"}, {"k": "激しい", "r": "はげしい", "m": "혹독한, 격렬한", "c": "본문 어휘"}, {"k": "魚類学者", "r": "ぎょるいがくしゃ", "m": "어류학자", "c": "본문 어휘"}, {"k": "タレント", "r": "", "m": "탤런트", "c": "본문 어휘"}, {"k": "幼いころ", "r": "おさないころ", "m": "어릴 적", "c": "본문 어휘"}, {"k": "暇", "r": "ひま", "m": "한가한 시간", "c": "본문 어휘"}, {"k": "捕まえる", "r": "つかまえる", "m": "잡다, 낚다", "c": "본문 어휘"}, {"k": "骨", "r": "ほね", "m": "뼈", "c": "본문 어휘"}, {"k": "食べ尽くす", "r": "たべつくす", "m": "먹어치우다", "c": "본문 어휘"}, {"k": "…種", "r": "しゅ", "m": "종류", "c": "본문 어휘"}, {"k": "知識", "r": "ちしき", "m": "지식", "c": "본문 어휘"}, {"k": "焦る", "r": "あせる", "m": "조바심을 내다, 초조하게 굴다", "c": "본문 어휘"}, {"k": "役に立つ", "r": "やくにたつ", "m": "도움이 되다", "c": "본문 어휘"}, {"k": "育てる", "r": "そだてる", "m": "키우다", "c": "본문 어휘"}, {"k": "…続ける", "r": "つづける", "m": "계속해서 …하다", "c": "주요 표현"}, {"k": "…末(に)", "r": "すえ(に)", "m": "…한 끝에", "c": "주요 표현"}, {"k": "…さえ…ば", "r": "", "m": "…만 …하면", "c": "주요 표현"}, {"k": "ゲーム", "r": "", "m": "게임", "c": "문장 속 단어"}, {"k": "何時間", "r": "なんじかん", "m": "몇 시간", "c": "문장 속 단어"}, {"k": "小鳥", "r": "ことり", "m": "작은 새", "c": "문장 속 단어"}, {"k": "美しい", "r": "うつくしい", "m": "아름답다", "c": "문장 속 단어"}, {"k": "音色", "r": "ねいろ", "m": "음색", "c": "문장 속 단어"}, {"k": "歌う", "r": "うたう", "m": "노래하다", "c": "문장 속 단어"}, {"k": "本当に", "r": "ほんとうに", "m": "정말로", "c": "문장 속 단어"}, {"k": "さんざん", "r": "", "m": "실컷, 몹시", "c": "문장 속 단어"}, {"k": "悩む", "r": "なやむ", "m": "고민하다", "c": "문장 속 단어"}, {"k": "進学する", "r": "しんがくする", "m": "진학하다", "c": "문장 속 단어"}, {"k": "決める", "r": "きめる", "m": "정하다", "c": "문장 속 단어"}, {"k": "運動会", "r": "うんどうかい", "m": "운동회", "c": "문장 속 단어"}, {"k": "赤組", "r": "あかぐみ", "m": "홍팀", "c": "문장 속 단어"}, {"k": "白組", "r": "しろぐみ", "m": "백팀", "c": "문장 속 단어"}, {"k": "接戦", "r": "せっせん", "m": "접전", "c": "문장 속 단어"}, {"k": "勝つ", "r": "かつ", "m": "이기다", "c": "문장 속 단어"}, {"k": "つり", "r": "", "m": "낚시", "c": "문장 속 단어"}, {"k": "魚", "r": "さかな", "m": "물고기", "c": "문장 속 단어"}, {"k": "キムチ", "r": "", "m": "김치", "c": "문장 속 단어"}, {"k": "ご飯", "r": "ごはん", "m": "밥", "c": "문장 속 단어"}, {"k": "君", "r": "きみ", "m": "너", "c": "문장 속 단어"}, {"k": "僕", "r": "ぼく", "m": "나(남자)", "c": "문장 속 단어"}, {"k": "そば", "r": "", "m": "곁", "c": "문장 속 단어"}, {"k": "頑張る", "r": "がんばる", "m": "힘내다", "c": "문장 속 단어"}, {"k": "一流", "r": "いちりゅう", "m": "일류", "c": "문장 속 단어"}, {"k": "プロ野球選手", "r": "プロやきゅうせんしゅ", "m": "프로 야구 선수", "c": "문장 속 단어"}, {"k": "中学", "r": "ちゅうがく", "m": "중학교", "c": "문장 속 단어"}, {"k": "高校", "r": "こうこう", "m": "고등학교", "c": "문장 속 단어"}, {"k": "全国大会", "r": "ぜんこくたいかい", "m": "전국 대회", "c": "문장 속 단어"}, {"k": "必要", "r": "ひつよう", "m": "필요", "c": "문장 속 단어"}, {"k": "三歳", "r": "さんさい", "m": "세 살", "c": "문장 속 단어"}, {"k": "始める", "r": "はじめる", "m": "시작하다", "c": "문장 속 단어"}, {"k": "七歳", "r": "ななさい", "m": "일곱 살", "c": "문장 속 단어"}, {"k": "半年", "r": "はんとし", "m": "반년", "c": "문장 속 단어"}, {"k": "三年生", "r": "さんねんせい", "m": "3학년", "c": "문장 속 단어"}, {"k": "一週間", "r": "いっしゅうかん", "m": "일주일", "c": "문장 속 단어"}, {"k": "友だち", "r": "ともだち", "m": "친구", "c": "문장 속 단어"}, {"k": "遊ぶ", "r": "あそぶ", "m": "놀다", "c": "문장 속 단어"}, {"k": "必ず", "r": "かならず", "m": "반드시", "c": "문장 속 단어"}, {"k": "小学校", "r": "しょうがっこう", "m": "초등학교", "c": "문장 속 단어"}, {"k": "道", "r": "みち", "m": "길", "c": "문장 속 단어"}, {"k": "小さい", "r": "ちいさい", "m": "작다", "c": "문장 속 단어"}, {"k": "頃", "r": "ころ", "m": "무렵", "c": "문장 속 단어"}, {"k": "魚屋", "r": "さかなや", "m": "생선 가게", "c": "문장 속 단어"}, {"k": "誰", "r": "だれ", "m": "누구", "c": "문장 속 단어"}, {"k": "立派", "r": "りっぱ", "m": "훌륭함", "c": "문장 속 단어"}, {"k": "好意", "r": "こうい", "m": "호의", "c": "한자 好"}, {"k": "好み", "r": "このみ", "m": "취향", "c": "한자 好"}, {"k": "好き", "r": "すき", "m": "좋아함", "c": "한자 好"}];
+  var CATS = ["전체", "시작 전에", "본문 어휘", "주요 표현", "문장 속 단어", "한자 好"];
+  var KEY = "jp_flashcards_dokkai2_lesson2_v1";
+  var known = {};
+  try { known = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch(e) { known = {}; }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(known)); } catch(e) {} }
+
+  var cat = CATS[0], onlyUnknown = false, shuffled = false;
+  var rank = DATA.map(function(_, i){ return i; });
+  var order = [], pos = 0, flipped = false;
+
+  function $(id){ return document.getElementById(id); }
+  var card = $("card");
+  var CAP = { kFront:80, kBack:48, rBack:24, mBack:34 };
+
+  function inCat(i){ return cat === CATS[0] || DATA[i].c === cat; }
+
+  function buildDeck(){
+    order = DATA.map(function(_, i){ return i; }).filter(function(i){
+      return inCat(i) && (!onlyUnknown || !known[i]);
+    }).sort(function(a, b){ return rank[a] - rank[b]; });
+    if (pos >= order.length) pos = 0;
+  }
+
+  function renderChips(){
+    var box = $("chips");
+    box.innerHTML = "";
+    CATS.forEach(function(c){
+      var n = DATA.filter(function(d){ return c === CATS[0] || d.c === c; }).length;
+      var b = document.createElement("button");
+      b.className = "chip" + (c === cat ? " on" : "");
+      b.innerHTML = c + "<b>" + n + "</b>";
+      b.onclick = function(){ cat = c; pos = 0; flipped = false; card.classList.remove("flipped"); buildDeck(); render(); };
+      box.appendChild(b);
+    });
+  }
+
+  function renderStats(){
+    var ids = DATA.map(function(_, i){ return i; }).filter(inCat);
+    var k = ids.filter(function(i){ return known[i]; }).length;
+    var pct = ids.length ? Math.round(k / ids.length * 100) : 0;
+    $("knownTxt").textContent = "외운 단어 " + k + " / " + ids.length;
+    $("pct").textContent = pct + "%";
+    $("barFill").style.width = pct + "%";
+  }
+
+  function fitEl(el, cap, face){
+    var cs = getComputedStyle(face);
+    var w = face.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    el.style.fontSize = "100px";
+    var nat = el.offsetWidth;
+    var size = nat ? Math.floor(100 * w / nat) : cap;
+    el.style.fontSize = Math.max(11, Math.min(cap, size)) + "px";
+  }
+  function fitAll(){
+    var f = document.querySelector(".face.front"), b = document.querySelector(".face.back");
+    if (!f || $("stage").hidden) return;
+    fitEl($("kFront"), CAP.kFront, f);
+    fitEl($("kBack"), CAP.kBack, b);
+    if (!$("rBack").hidden) fitEl($("rBack"), CAP.rBack, b);
+    fitEl($("mBack"), CAP.mBack, b);
+  }
+
+  function render(){
+    renderChips();
+    renderStats();
+    $("total").textContent = DATA.length;
+    var empty = order.length === 0;
+    $("stage").hidden = empty;
+    $("empty").hidden = !empty;
+    $("pos").textContent = empty ? "0 / 0" : (pos + 1) + " / " + order.length;
+    $("shuffle").classList.toggle("on", shuffled);
+    $("onlyUnknown").classList.toggle("on", onlyUnknown);
+    if (empty) {
+      if (onlyUnknown) {
+        $("emptyTitle").textContent = "모두 외웠어요";
+        $("emptyMsg").textContent = "이 섹션의 카드를 전부 외웠어요. 안 외운 것만 보기를 끄면 다시 볼 수 있어요.";
+      } else {
+        $("emptyTitle").textContent = "카드가 없어요";
+        $("emptyMsg").textContent = "다른 섹션을 선택해 주세요.";
+      }
+      return;
+    }
+    var id = order[pos], d = DATA[id];
+    $("kFront").textContent = d.k;
+    $("kBack").textContent = d.k;
+    $("rBack").textContent = d.r;
+    $("rBack").hidden = !d.r;
+    $("mBack").textContent = d.m;
+    $("labelF").textContent = d.c;
+    $("labelB").textContent = d.c;
+    $("doneF").hidden = !known[id];
+    card.classList.toggle("flipped", flipped);
+    fitAll();
+  }
+
+  function after(fn){
+    if (flipped) {
+      flipped = false;
+      card.classList.remove("flipped");
+      setTimeout(fn, 220);
+    } else { fn(); }
+  }
+  function go(n){
+    if (!order.length) return;
+    after(function(){ pos = (pos + n + order.length) % order.length; render(); });
+  }
+  function flip(){
+    if (!order.length) return;
+    flipped = !flipped;
+    card.classList.toggle("flipped", flipped);
+  }
+  function mark(v){
+    if (!order.length) return;
+    var id = order[pos];
+    if (v) known[id] = true; else delete known[id];
+    save();
+    renderStats();
+    after(function(){
+      if (onlyUnknown && v) { buildDeck(); if (pos >= order.length) pos = 0; }
+      else if (order.length) { pos = (pos + 1) % order.length; }
+      render();
+    });
+  }
+
+  card.addEventListener("click", flip);
+  card.addEventListener("keydown", function(e){
+    if (e.key === " " || e.key === "Enter") { e.preventDefault(); flip(); }
+  });
+  $("prev").onclick = function(){ go(-1); };
+  $("next").onclick = function(){ go(1); };
+  $("got").onclick = function(){ mark(true); };
+  $("again").onclick = function(){ mark(false); };
+
+  $("shuffle").onclick = function(){
+    shuffled = !shuffled;
+    if (shuffled) {
+      var arr = rank.map(function(_, i){ return i; });
+      for (var i = arr.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+      }
+      rank = arr;
+    } else {
+      rank = DATA.map(function(_, i){ return i; });
+    }
+    pos = 0; flipped = false; card.classList.remove("flipped");
+    buildDeck(); render();
+  };
+  $("onlyUnknown").onclick = function(){
+    onlyUnknown = !onlyUnknown;
+    pos = 0; flipped = false; card.classList.remove("flipped");
+    buildDeck(); render();
+  };
+  var resetTimer = null;
+  $("reset").onclick = function(){
+    var b = $("reset");
+    if (!resetTimer) {
+      b.textContent = "정말 지울까요? 한 번 더 누르세요";
+      resetTimer = setTimeout(function(){ b.textContent = "진행 초기화"; resetTimer = null; }, 3000);
+      return;
+    }
+    clearTimeout(resetTimer); resetTimer = null;
+    b.textContent = "진행 초기화";
+    known = {}; save();
+    buildDeck(); render();
+  };
+
+  document.addEventListener("keydown", function(e){
+    var t = e.target;
+    if (t && (t.tagName === "BUTTON" || t === card)) return;
+    if (e.key === "ArrowRight") go(1);
+    else if (e.key === "ArrowLeft") go(-1);
+    else if (e.key === " ") { e.preventDefault(); flip(); }
+  });
+  window.addEventListener("resize", fitAll);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
+
+  buildDeck();
+  render();
+})();
+</script>
+</body>
+</html>
